@@ -2,3 +2,5 @@
 __pycache__/
 *.pyc
 .github/
+
+exp_final/shape_predictor_68_face_landmarks.dat
