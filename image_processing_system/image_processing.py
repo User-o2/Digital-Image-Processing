@@ -5,7 +5,7 @@
 磨皮滤波、分割与融合，以及变化/色斑标注等步骤，便于后续在PyQt5界面中直接调用。
 """
 
-from typing import Dict, Optional, Tuples
+from typing import Dict, Optional, Tuple
 import cv2
 import dlib
 import mediapipe as mp
@@ -17,7 +17,7 @@ from skimage.metrics import structural_similarity as ssim
 
 def expand_rect(
 	rect: dlib.rectangle,
-	image_shape: Tuples[int, int, int],
+	image_shape: Tuple[int, int, int],
 	scale_bottom: float = 0.01,
 	scale_left: float = 0.15,
 	scale_right: float = 0.1,
@@ -49,7 +49,7 @@ def expand_rect(
 	return dlib.rectangle(new_l, new_t, new_r, new_b)
 
 
-def build_feature_mask(face_landmarks: dlib.full_object_detection, image_shape: Tuples[int, int, int]) -> np.ndarray:
+def build_feature_mask(face_landmarks: dlib.full_object_detection, image_shape: Tuple[int, int, int]) -> np.ndarray:
 	"""生成五官保护罩 Mask（保护罩不包含鼻子）。"""
 
 	feature_mask = np.zeros(image_shape[:2], dtype=np.uint8)
@@ -156,9 +156,9 @@ def ps_dermabrasion_filter(
 def evaluate_algorithms(
 	img_original: np.ndarray,
 	img_processed: np.ndarray,
-	roi_rect: Tuples[int, int, int, int],
-	forehead_rect: Tuples[int, int, int, int],
-) -> Tuples[float, float]:
+	roi_rect: Tuple[int, int, int, int],
+	forehead_rect: Tuple[int, int, int, int],
+) -> Tuple[float, float]:
 	"""计算 SSIM 和额头局部区域标准差。"""
 
 	x1, y1, x2, y2 = roi_rect
@@ -172,13 +172,13 @@ def evaluate_algorithms(
 	return float(ssim_score), std_score
 
 
-def create_blurred_background(scenery_img_rgb: np.ndarray, kernel_size: Tuples[int, int] = (31, 31), sigma: int = 0) -> np.ndarray:
+def create_blurred_background(scenery_img_rgb: np.ndarray, kernel_size: Tuple[int, int] = (31, 31), sigma: int = 0) -> np.ndarray:
 	"""对风景图做高斯模糊以获得虚化背景。"""
 
 	return cv2.GaussianBlur(scenery_img_rgb, kernel_size, sigma)
 
 
-def calculate_body_rect(face_rect: dlib.rectangle, img_shape: Tuples[int, int, int]) -> Tuples[int, int, int, int]:
+def calculate_body_rect(face_rect: dlib.rectangle, img_shape: Tuple[int, int, int]) -> Tuple[int, int, int, int]:
 	"""基于人脸框推断包含头肩的矩形框 (GrabCut 初始化使用)。"""
 
 	h_img, w_img = img_shape[:2]
@@ -198,7 +198,7 @@ def calculate_body_rect(face_rect: dlib.rectangle, img_shape: Tuples[int, int, i
 
 def generate_portrait_mask(
 	img_input: np.ndarray,
-	rect: Tuples[int, int, int, int],
+	rect: Tuple[int, int, int, int],
 	iter_count: int = 5,
 	erode_iter: int = 2,
 ) -> np.ndarray:
@@ -218,7 +218,7 @@ def generate_portrait_mask(
 	return mask_feathered
 
 
-def generate_mp_portrait_mask(img_bgr: np.ndarray, blur_kernel: Tuples[int, int] = (15, 15)) -> Tuples[np.ndarray, np.ndarray]:
+def generate_mp_portrait_mask(img_bgr: np.ndarray, blur_kernel: Tuple[int, int] = (15, 15)) -> Tuple[np.ndarray, np.ndarray]:
 	"""使用 MediaPipe SelfieSegmentation 生成二值与柔边掩膜。"""
 
 	mp_selfie_segmentation = mp.solutions.selfie_segmentation
@@ -261,8 +261,8 @@ def find_max_change_region(
 	img_processed_bgr: np.ndarray,
 	mask_skin: np.ndarray,
 	diff_thresh: int = 30,
-	morph_kernel_size: Tuples[int, int] = (25, 25),
-) -> Tuples[Optional[Tuples[int, int, int, int]], Dict[str, np.ndarray]]:
+	morph_kernel_size: Tuple[int, int] = (25, 25),
+) -> Tuple[Optional[Tuple[int, int, int, int]], Dict[str, np.ndarray]]:
 	"""基于前后差分寻找变化最大的区域，返回矩形与中间结果。"""
 
 	gray_orig = cv2.cvtColor(img_orig_bgr, cv2.COLOR_BGR2GRAY)
@@ -274,7 +274,7 @@ def find_max_change_region(
 	diff_dilated = cv2.dilate(diff_binary, kernel, iterations=1)
 	contours, _ = cv2.findContours(diff_dilated, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
 
-	max_rect: Optional[Tuples[int, int, int, int]] = None
+	max_rect: Optional[Tuple[int, int, int, int]] = None
 	if contours:
 		max_cnt = max(contours, key=cv2.contourArea)
 		area = cv2.contourArea(max_cnt)
@@ -298,9 +298,9 @@ def find_max_change_region(
 def detect_facial_spots(
 	img_bgr: np.ndarray,
 	mask_skin: np.ndarray,
-	kernel_size: Tuples[int, int] = (15, 15),
+	kernel_size: Tuple[int, int] = (15, 15),
 	thresh_val: int = 10,
-) -> Tuples[np.ndarray, Dict[str, np.ndarray]]:
+) -> Tuple[np.ndarray, Dict[str, np.ndarray]]:
 	"""黑帽+几何筛选检测面部色斑，返回有效轮廓与中间结果。"""
 
 	gray = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2GRAY)
@@ -352,7 +352,7 @@ class ImageProcessingPipeline:
 		self.detector = dlib.get_frontal_face_detector()
 		self.landmark_predictor: Optional[dlib.shape_predictor] = None
 
-	def load_images(self, face_path: str, scenery_path: str) -> Tuples[np.ndarray, np.ndarray]:
+	def load_images(self, face_path: str, scenery_path: str) -> Tuple[np.ndarray, np.ndarray]:
 		"""读取人像与风景图像（BGR），并存入状态。"""
 
 		face_img = cv2.imread(face_path)
@@ -374,7 +374,7 @@ class ImageProcessingPipeline:
 		scenery_img_resized = cv2.resize(self.scenery_img, (target_width, target_height))
 		return scenery_img_resized
 
-	def detect_face_and_landmarks(self, predictor_path: str) -> Tuples[dlib.rectangle, dlib.full_object_detection, np.ndarray]:
+	def detect_face_and_landmarks(self, predictor_path: str) -> Tuple[dlib.rectangle, dlib.full_object_detection, np.ndarray]:
 		"""执行人脸检测与 68 点关键点提取，并生成五官保护罩。"""
 
 		if self.face_img is None:
@@ -392,7 +392,7 @@ class ImageProcessingPipeline:
 		self.feature_mask = build_feature_mask(self.face_landmarks, self.face_img.shape)
 		return self.face_rect, self.face_landmarks, self.feature_mask
 
-	def build_skin_and_effect_mask(self) -> Tuples[np.ndarray, np.ndarray]:
+	def build_skin_and_effect_mask(self) -> Tuple[np.ndarray, np.ndarray]:
 		"""生成肤色掩膜与最终磨皮区域掩膜(肤色-五官)。"""
 
 		if self.face_img is None or self.face_rect is None or self.feature_mask is None:
@@ -423,7 +423,7 @@ class ImageProcessingPipeline:
 			raise ValueError("请先生成磨皮区域掩膜。")
 		return ps_dermabrasion_filter(self.face_img, self.mask_skin, opacity=opacity, d=d, sigmaColor=sigmaColor, sigmaSpace=sigmaSpace)
 
-	def evaluate(self, img_processed: np.ndarray, face_rect_expanded: Optional[dlib.rectangle] = None) -> Tuples[float, float]:
+	def evaluate(self, img_processed: np.ndarray, face_rect_expanded: Optional[dlib.rectangle] = None) -> Tuple[float, float]:
 		"""对处理结果计算 SSIM 与额头区域标准差。"""
 
 		if self.face_img is None:
@@ -446,7 +446,7 @@ class ImageProcessingPipeline:
 		rect = calculate_body_rect(face_rect or self.face_rect, img_input.shape)  # type: ignore[arg-type]
 		return generate_portrait_mask(img_input, rect)
 
-	def generate_mp_mask(self, img_bgr: np.ndarray, blur_kernel: Tuples[int, int] = (15, 15)) -> Tuples[np.ndarray, np.ndarray]:
+	def generate_mp_mask(self, img_bgr: np.ndarray, blur_kernel: Tuple[int, int] = (15, 15)) -> Tuple[np.ndarray, np.ndarray]:
 		"""调用 MediaPipe 生成二值与柔边掩膜。"""
 
 		return generate_mp_portrait_mask(img_bgr, blur_kernel=blur_kernel)
@@ -462,19 +462,19 @@ class ImageProcessingPipeline:
 
 		return alpha_blend_images(img_portrait_bgr, img_bg_bgr, mask_alpha)
 
-	def blur_background(self, scenery_img_rgb: np.ndarray, kernel_size: Tuples[int, int] = (21, 21)) -> np.ndarray:
+	def blur_background(self, scenery_img_rgb: np.ndarray, kernel_size: Tuple[int, int] = (21, 21)) -> np.ndarray:
 		"""生成背景虚化图。"""
 
 		return create_blurred_background(scenery_img_rgb, kernel_size=kernel_size)
 
-	def locate_max_change(self, img_processed_bgr: np.ndarray, diff_thresh: int = 16, morph_kernel_size: Tuples[int, int] = (3, 3)) -> Tuples[Optional[Tuples[int, int, int, int]], Dict[str, np.ndarray]]:
+	def locate_max_change(self, img_processed_bgr: np.ndarray, diff_thresh: int = 16, morph_kernel_size: Tuple[int, int] = (3, 3)) -> Tuple[Optional[Tuple[int, int, int, int]], Dict[str, np.ndarray]]:
 		"""标注处理前后变化最大的区域。"""
 
 		if self.face_img is None or self.mask_skin is None:
 			raise ValueError("请先生成磨皮区域掩膜。")
 		return find_max_change_region(self.face_img, img_processed_bgr, self.mask_skin, diff_thresh=diff_thresh, morph_kernel_size=morph_kernel_size)
 
-	def detect_spots(self, img_bgr: np.ndarray, kernel_size: Tuples[int, int] = (31, 31), thresh_val: int = 15) -> Tuples[np.ndarray, Dict[str, np.ndarray]]:
+	def detect_spots(self, img_bgr: np.ndarray, kernel_size: Tuple[int, int] = (31, 31), thresh_val: int = 15) -> Tuple[np.ndarray, Dict[str, np.ndarray]]:
 		"""检测色斑并返回轮廓与中间结果。"""
 
 		if self.mask_skin is None:
