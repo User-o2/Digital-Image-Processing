@@ -121,11 +121,11 @@ class MainWindow(QtWidgets.QDialog):
 		self.marked_change_img = self.fused_img.copy()
 
 	def on_mark_change(self) -> None:
-		if self.fused_img is None:
+		if self.fused_img is None or self.beauty_img is None:
 			self._warn("请先完成人像迁移。")
 			return
 		try:
-			rect, _ = self.pipeline.locate_max_change(self.fused_img)
+			rect, _ = self.pipeline.locate_max_change(self.beauty_img)
 		except Exception as exc:  # noqa: BLE001
 			self._warn(f"标注变化区域失败: {exc}")
 			return
@@ -141,7 +141,7 @@ class MainWindow(QtWidgets.QDialog):
 			self._warn("请先标注变化区域。")
 			return
 		try:
-			contours, _ = self.pipeline.detect_spots(self.marked_change_img)
+			contours, _ = self.pipeline.detect_spots(self.pipeline.face_img)
 		except Exception as exc:  # noqa: BLE001
 			self._warn(f"标注色斑失败: {exc}")
 			return
