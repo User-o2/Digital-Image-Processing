@@ -6,7 +6,7 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>2087</width>
+    <width>1853</width>
     <height>853</height>
    </rect>
   </property>
@@ -227,10 +227,10 @@ p, li { white-space: pre-wrap; }
   <widget class="QGroupBox" name="groupBox_8">
    <property name="geometry">
     <rect>
-     <x>1030</x>
-     <y>80</y>
-     <width>1031</width>
-     <height>621</height>
+     <x>1020</x>
+     <y>160</y>
+     <width>821</width>
+     <height>481</height>
     </rect>
    </property>
    <property name="title">
@@ -239,10 +239,10 @@ p, li { white-space: pre-wrap; }
    <widget class="QLabel" name="result_label">
     <property name="geometry">
      <rect>
-      <x>20</x>
-      <y>40</y>
-      <width>981</width>
-      <height>561</height>
+      <x>30</x>
+      <y>30</y>
+      <width>751</width>
+      <height>431</height>
      </rect>
     </property>
     <property name="text">

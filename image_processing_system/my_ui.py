@@ -14,7 +14,7 @@ from PyQt5 import QtCore, QtGui, QtWidgets
 class Ui_Dialog(object):
     def setupUi(self, Dialog):
         Dialog.setObjectName("Dialog")
-        Dialog.resize(2087, 853)
+        Dialog.resize(1853, 853)
         self.groupBox_3 = QtWidgets.QGroupBox(Dialog)
         self.groupBox_3.setGeometry(QtCore.QRect(10, 170, 271, 671))
         self.groupBox_3.setObjectName("groupBox_3")
@@ -76,10 +76,10 @@ class Ui_Dialog(object):
         self.scenery_label.setGeometry(QtCore.QRect(20, 30, 661, 361))
         self.scenery_label.setObjectName("scenery_label")
         self.groupBox_8 = QtWidgets.QGroupBox(Dialog)
-        self.groupBox_8.setGeometry(QtCore.QRect(1030, 80, 1031, 621))
+        self.groupBox_8.setGeometry(QtCore.QRect(1020, 160, 821, 481))
         self.groupBox_8.setObjectName("groupBox_8")
         self.result_label = QtWidgets.QLabel(self.groupBox_8)
-        self.result_label.setGeometry(QtCore.QRect(20, 40, 981, 561))
+        self.result_label.setGeometry(QtCore.QRect(30, 30, 751, 431))
         self.result_label.setObjectName("result_label")
 
         self.retranslateUi(Dialog)
