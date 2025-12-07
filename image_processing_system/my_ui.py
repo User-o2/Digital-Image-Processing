@@ -14,7 +14,7 @@ from PyQt5 import QtCore, QtGui, QtWidgets
 class Ui_Dialog(object):
     def setupUi(self, Dialog):
         Dialog.setObjectName("Dialog")
-        Dialog.resize(1738, 853)
+        Dialog.resize(2087, 853)
         self.groupBox_3 = QtWidgets.QGroupBox(Dialog)
         self.groupBox_3.setGeometry(QtCore.QRect(10, 170, 271, 671))
         self.groupBox_3.setObjectName("groupBox_3")
@@ -66,22 +66,6 @@ class Ui_Dialog(object):
         self.face_label = QtWidgets.QLabel(self.groupBox_5)
         self.face_label.setGeometry(QtCore.QRect(20, 30, 661, 361))
         self.face_label.setObjectName("face_label")
-        self.groupBox_7 = QtWidgets.QGroupBox(Dialog)
-        self.groupBox_7.setGeometry(QtCore.QRect(1020, 430, 701, 411))
-        self.groupBox_7.setObjectName("groupBox_7")
-        self.logtext = QtWidgets.QPlainTextEdit(self.groupBox_7)
-        self.logtext.setGeometry(QtCore.QRect(10, 20, 681, 371))
-        font = QtGui.QFont()
-        font.setFamily("Adobe 黑体 Std R")
-        font.setPointSize(12)
-        font.setBold(True)
-        font.setItalic(False)
-        font.setUnderline(False)
-        font.setWeight(75)
-        font.setStrikeOut(False)
-        font.setKerning(True)
-        self.logtext.setFont(font)
-        self.logtext.setObjectName("logtext")
         self.textEdit = QtWidgets.QTextEdit(Dialog)
         self.textEdit.setGeometry(QtCore.QRect(10, 10, 271, 141))
         self.textEdit.setObjectName("textEdit")
@@ -92,10 +76,10 @@ class Ui_Dialog(object):
         self.scenery_label.setGeometry(QtCore.QRect(20, 30, 661, 361))
         self.scenery_label.setObjectName("scenery_label")
         self.groupBox_8 = QtWidgets.QGroupBox(Dialog)
-        self.groupBox_8.setGeometry(QtCore.QRect(1020, 10, 701, 411))
+        self.groupBox_8.setGeometry(QtCore.QRect(1030, 80, 1031, 621))
         self.groupBox_8.setObjectName("groupBox_8")
         self.result_label = QtWidgets.QLabel(self.groupBox_8)
-        self.result_label.setGeometry(QtCore.QRect(20, 30, 661, 361))
+        self.result_label.setGeometry(QtCore.QRect(20, 40, 981, 561))
         self.result_label.setObjectName("result_label")
 
         self.retranslateUi(Dialog)
@@ -114,7 +98,6 @@ class Ui_Dialog(object):
         self.select_face.setText(_translate("Dialog", "选择人像图像"))
         self.groupBox_5.setTitle(_translate("Dialog", "人像图像"))
         self.face_label.setText(_translate("Dialog", "Face"))
-        self.groupBox_7.setTitle(_translate("Dialog", "系统日志"))
         self.textEdit.setHtml(_translate("Dialog", "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n"
 "<html><head><meta name=\"qrichtext\" content=\"1\" /><style type=\"text/css\">\n"
 "p, li { white-space: pre-wrap; }\n"
