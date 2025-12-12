@@ -7,6 +7,7 @@ import cv2
 from PyQt5 import QtCore, QtGui, QtWidgets
 
 from image_processing import ImageProcessingPipeline
+from qt_material import apply_stylesheet
 
 
 def numpy_to_qpixmap(img_bgr, target_label: QtWidgets.QLabel) -> QtGui.QPixmap:
@@ -156,5 +157,8 @@ if __name__ == "__main__":
 
 	app = QtWidgets.QApplication(sys.argv)
 	window = MainWindow()
+	
+	# apply_stylesheet(app, theme='dark_amber.xml')
+
 	window.show()
 	sys.exit(app.exec_())
