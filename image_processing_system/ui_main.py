@@ -7,7 +7,7 @@ import cv2
 from PyQt5 import QtCore, QtGui, QtWidgets
 
 from image_processing import ImageProcessingPipeline
-from qt_material import apply_stylesheet
+# from qt_material import apply_stylesheet
 
 
 def numpy_to_qpixmap(img_bgr, target_label: QtWidgets.QLabel) -> QtGui.QPixmap:
