@@ -19,7 +19,6 @@
 
 ## 实验一：色彩空间转换与直方图处理
 
-**目录**：[`exp1/`](exp1/)  
 **代码**：[`exp1/exp1_code.ipynb`](exp1/exp1_code.ipynb)
 
 **主要内容**：
@@ -42,7 +41,6 @@
 
 ## 实验二：图像加噪与滤波
 
-**目录**：[`exp2/`](exp2/)  
 **代码**：[`exp2/exp2_code.ipynb`](exp2/exp2_code.ipynb)
 
 **主要内容**：
@@ -65,7 +63,6 @@
 
 ## 实验三（大作业）：人像美颜与背景虚化迁移系统
 
-**目录**：[`exp_final/`](exp_final/)  &  [`image_processing_system/`](image_processing_system/)  
 **实验代码**：[`exp_final/exp_code.ipynb`](exp_final/exp_code.ipynb)  
 **图像处理系统**：[`image_processing_system/ui_main.py`](image_processing_system/ui_main.py)
 
