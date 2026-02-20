@@ -4,3 +4,6 @@ __pycache__/
 .github/
 
 exp_final/shape_predictor_68_face_landmarks.dat
+
+exp_final/Show_Result.png
+exp_final/UI_design.png
